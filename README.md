@@ -7,6 +7,38 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Portfolio (Laravel + Tailwind)
+
+- Public portfolio page pulls projects from database table `projects`
+- Admin dashboard at `/admin` to add/edit/delete projects (image + links + skills)
+- Contact form sends messages to your email via Laravel Mail
+- Tailwind glassmorphism + beige gradient + Dark/Light mode
+
+### Setup
+
+1) `cp .env.example .env`
+2) Configure database (SQLite example):
+   - `DB_CONNECTION=sqlite`
+   - `DB_DATABASE=database/database.sqlite` (create the file)
+3) Set admin + contact env vars:
+   - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`
+   - `CONTACT_RECEIVER`
+4) Run:
+   - `php artisan key:generate`
+   - `php artisan migrate --seed`
+   - `php artisan storage:link`
+   - `npm run dev` (or `npm run build`)
+
+Then open:
+- `/` for the portfolio
+- `/admin/login` for the dashboard
+
+### AI Profile Photo
+
+- Put your source photo at `public/images/profile-source.jpg`
+- Generate the styled portrait (used on the homepage):
+  - `powershell -ExecutionPolicy Bypass -File scripts/make_ai_portrait.ps1 -Input public/images/profile-source.jpg -Output public/images/profile-ai.jpg`
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
