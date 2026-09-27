@@ -56,7 +56,7 @@
             @error('cover_image') <p class="error">{{ $message }}</p> @enderror
             @if ($project->cover_image_path)
                 <p class="mt-2 text-xs text-stone-600 dark:text-stone-300">
-                    Current: <a class="underline" href="{{ asset('storage/'.$project->cover_image_path) }}" target="_blank" rel="noreferrer">View</a>
+                    Current: <a class="underline" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image_path) }}" target="_blank" rel="noreferrer">View</a>
                 </p>
             @endif
         </div>

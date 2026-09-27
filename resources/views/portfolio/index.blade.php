@@ -129,7 +129,7 @@
                     <div class="relative aspect-[16/10] overflow-hidden bg-stone-200/30 dark:bg-white/5">
                         @if ($project->cover_image_path)
                             <img
-                                src="{{ asset('storage/'.$project->cover_image_path) }}"
+                                src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->cover_image_path) }}"
                                 alt="{{ $project->name }}"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                                 loading="lazy"
@@ -255,4 +255,3 @@
         </div>
     </section>
 </x-layouts.app>
-
